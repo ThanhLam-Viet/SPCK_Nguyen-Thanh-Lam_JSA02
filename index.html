@@ -3,175 +3,268 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nguyễn Thanh Lâm</title>
-    <style>
-      .container {
-          display: flex;
-          flex-wrap: wrap; /* Wrap để xuống dòng khi hết chỗ */
-          padding: 5px;
-          justify-content: left;
-      }
-
-      .container h2 {
-        width: 100%
-      }
-
-      .card-link {
-          text-decoration: none;
-          color: inherit;
-      } 
-
-      .card-link h3:hover {
-          color: #228B22;
-      }
-
-      .card {
-          width: 200px;
-          border: 1px solid #555 !important;
-          padding: 10px;
-          text-align: center;
-          border-radius: 8px; 
-          margin: 10px;
-      }
-
-      .card img {
-          width: 100%;
-          height: auto;
-          border: 1px solid #555;
-      }
-
-      .card h3 {
-          font-size: 18px;
-          margin: 10px 0;
-      }
-
-      .card p {
-          font-size: 14px;
-          color: #555;
-      }
-
-      .card:hover {
-        border: 2px solid #228B22;
-      }
-
-      .credit {
-        background-color: #ffffff;
-        border-top: 1px solid #ccc; 
-        padding: 20px 0;
-        margin-top: 20px;      
-      }
-
-      .credit p {
-        margin: 0;
-        color: #666;
-        font-family: sans-serif;
-        font-size: 14px;
-      } 
-
-      .credit strong {
-        color: #333;
-      }
-
-      .footer-text{
-        display: flex;
-        flex-direction: column;
-      }
-      
-      /* Từ đoạn css này đến hết css là do Gemini gợi ý để trang trí thẻ bài*/
-
-      .badge-type {
-        font-size: 11px;
-        padding: 3px 10px;
-        border-radius: 4px;
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        font-weight: bold;
-        color: white;
-        text-transform: uppercase;
-        z-index: 99;
-        box-shadow: 1px 1px 5px rgba(0,0,0,0.5);
-      }
-
-      .badge-type.vietnam { background-color: #FF6347; }
-
-            /* Responsive cho điện thoại */
-@media (max-width: 600px) {
-    .container {
-        padding: 5px;
-        justify-content: center;
-    }
-
-    .card {
-        /* Tính toán: (100% / 2) trừ đi margin để hiện 2 thẻ 1 hàng */
-        width: calc(50% - 20px); 
-        margin: 5px;
-        padding: 8px;
-    }
-
-    .badge-type {
-        font-size: 9px;
-        padding: 2px 5px;
-    }
-}
-    
-
-    </style>
+    <title>Trang chủ</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #fdfaf6;
+            color: #4a3b32;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background-color: #5c4033 !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand, .nav-link {
+            color: #fdfaf6 !important;
+            font-weight: 600;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #c0392b !important;
+        }
+
+        .dropdown-menu {
+            background-color: #fdfaf6;
+            border: 1px solid #d7ccc8;
+        }
+
+        .dropdown-item {
+            color: #5c4033;
+        }
+
+        .dropdown-item:hover {
+            background-color: #c0392b;
+            color: #ffffff;
+        }
+
+        .btn-outline-success {
+            color: #fdfaf6;
+            border-color: #c0392b;
+            background-color: #c0392b;
+        }
+
+        .btn-outline-success:hover {
+            background-color: #962d22;
+            border-color: #962d22;
+            color: #ffffff;
+        }
+
+        .form-control:focus {
+            border-color: #c0392b;
+            box-shadow: 0 0 0 0.25rem rgba(192, 57, 43, 0.25);
+        }
+
+        .main-wrapper {
+            padding: 40px 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .topic {
+            width: 100%;
+            font-size: 28px;
+            font-weight: 700;
+            color: #8e2a1e;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e8d8ce;
+            padding-bottom: 10px;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+
+        .card {
+            width: 240px;
+            background-color: #ffffff;
+            border: 1px solid #e3d5ca !important;
+            padding: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(92, 64, 51, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #c0392b !important;
+            box-shadow: 0 8px 20px rgba(192, 57, 43, 0.12);
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-bottom: 1px solid #e3d5ca;
+        }
+
+        .card-body {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #5c4033;
+            margin: 0 0 8px 0;
+            transition: color 0.2s;
+        }
+
+        .card:hover h3 {
+            color: #c0392b;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #6d5d5b;
+            line-height: 1.4;
+            margin-bottom: 0;
+        }
+
+        .card p:nth-of-type(1) {
+            font-size: 12px;
+            color: #a1887f;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .badge-type {
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .badge-type.vietnam { 
+            background-color: #c0392b; 
+        }
+
+        .credit {
+            background-color: #5c4033;
+            border-top: 3px solid #c0392b;
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .credit p {
+            margin: 0;
+            color: #d7ccc8;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .credit strong {
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            .main-wrapper {
+                padding: 20px 10px;
+            }
+
+            .card-container {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .card {
+                width: calc(50% - 6px);
+            }
+
+            .card img {
+                height: 120px;
+            }
+
+            .card h3 {
+                font-size: 15px;
+            }
+
+            .card p {
+                font-size: 12px;
+            }
+
+            .badge-type {
+                font-size: 9px;
+                padding: 2px 8px;
+                top: 8px;
+                left: 8px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="./index.html">Food Canvas</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Account
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Login</a></li>
-            <li><a class="dropdown-item" href="#">Sign up</a></li>
-          </ul>
-        </li>
-      </ul>
-      <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Ko search đc đâu" aria-label="Search"/>
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
-    </div>
-  </div>
-</nav>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="./index.html">Food Canvas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Account
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="./login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="./signup.html">Sign up</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Ko search đc đâu" aria-label="Search"/>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   
-<div class="container">
-    <h2 class="main-deck-monsters">Đồ ăn Việt Nam</h2>
+    <div class="main-wrapper">
+        <h2 class="topic">Đồ ăn Việt Nam</h2>
 
-    <div class="card pho">
-        <span class="badge-type vietnam">Việt Nam</span>
-        <img src="https://cooponline.vn/tin-tuc/wp-content/uploads/2025/10/Pho-Ha-Noi-2.png" alt="Pho" loading="lazy">
-        <a href="" class="card-link">
-            <h3>Phở bò</h3>
-        </a>
-        <p>Món nước</p>
-        <p>Mô tả: Sự kết hợp hoàn hảo giữa nước dùng bò thanh ngọt, hầm kỹ cùng thảo mộc, những sợi bánh phở trắng mềm và thịt bò tươi ngon</p>
+        <div class="card-container">
+            <div class="card pho">
+                <span class="badge-type vietnam">Việt Nam</span>
+                <img src="https://cooponline.vn/tin-tuc/wp-content/uploads/2025/10/Pho-Ha-Noi-2.png" alt="Pho" loading="lazy">
+                <div class="card-body">
+                    <p>Món nước</p>
+                    <a href="" class="card-link">
+                        <h3>Phở bò</h3>
+                    </a>
+                    <p>Mô tả: Sự kết hợp hoàn hảo giữa nước dùng bò thanh ngọt, hầm kỹ cùng thảo mộc, những sợi bánh phở trắng mềm và thịt bò tươi ngon</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-</div>
-
     <footer class="credit">
-      <div class="container footer-text">
-        <p>Trang web này được làm bởi <strong>Nguyễn Thanh Lâm</strong></p>
-        <p>Trang web chỉ mang tính chất trưng bày</p>
-      </div>
+        <p>Trang web này là sản phẩm cuối khóa của <strong>Nguyễn Thanh Lâm</strong></p>
     </footer>
-
-  </body>
+</body>
 </html>
