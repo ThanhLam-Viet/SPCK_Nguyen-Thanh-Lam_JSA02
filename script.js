@@ -70,9 +70,23 @@ function logIn() {
         localStorage.setItem('currentUser', username);
         
         setTimeout(() => {
-            window.location.href = 'index.html';
+            window.location.href = 'light.html';
         }, 1500);
     } else {
         showNotification('Wrong username or password!');
     }
 }
+
+// --- Tự động cập nhật tên người dùng đăng nhập cho trang light.html ---
+document.addEventListener('DOMContentLoaded', function() {
+    // Lấy tên người dùng hiện tại từ Local Storage
+    let currentUser = localStorage.getItem('currentUser');
+    
+    // Tìm thẻ hiển thị chữ "Setting" bằng ID đã đặt ở Bước 1
+    let userDropdown = document.getElementById('user-dropdown');
+    
+    // Nếu có người dùng đang đăng nhập và tìm thấy thẻ giao diện thì đổi tên
+    if (currentUser && userDropdown) {
+        userDropdown.textContent = currentUser;
+    }
+});

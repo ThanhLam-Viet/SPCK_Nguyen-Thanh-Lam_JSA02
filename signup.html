@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign up</title>
+    <title>Sign up - Taste of Vietnam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
         * {
@@ -14,7 +15,11 @@
         }
 
         body {
-            background-color: #fdfaf6;
+            background-image: url('https://www.onlygfx.com/wp-content/uploads/2016/02/wrinkled-brown-paper-998x1024.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -26,7 +31,7 @@
             position: fixed;
             top: 20px;
             left: 20px;
-            background-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.9);
             color: #5c4033;
             text-decoration: none;
             padding: 10px 16px;
@@ -49,26 +54,37 @@
             transform: translateY(-1px);
         }
 
-        .btn-home:active {
-            transform: translateY(1px);
-        }
-
         .container {
-            background-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.95);
             width: 100%;
             max-width: 400px;
             padding: 35px 30px;
             border-radius: 12px;
             border: 1px solid #e3d5ca;
-            box-shadow: 0 8px 24px rgba(92, 64, 51, 0.05);
+            box-shadow: 0 8px 24px rgba(92, 64, 51, 0.08);
             text-align: center;
         }
 
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #5c4033;
+            margin-bottom: 4px;
+        }
+        .brand-title span {
+            color: #c0392b;
+        }
+
         .container h1 {
-            font-size: 26px;
+            font-size: 20px;
             color: #8e2a1e;
             margin-bottom: 25px;
-            font-weight: 700;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-top: 1px dashed #e3d5ca;
+            padding-top: 10px;
         }
 
         form {
@@ -85,11 +101,13 @@
             font-size: 15px;
             color: #4a3b32;
             outline: none;
+            background-color: rgba(255, 255, 255, 0.8);
             transition: all 0.3s ease;
         }
 
         form input:focus {
             border-color: #c0392b;
+            background-color: #ffffff;
             box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
         }
 
@@ -148,6 +166,7 @@
     </a>
 
     <div class="container">
+        <div class="brand-title">Taste of <span>Vietnam</span></div>
         <h1>Sign up</h1>
         
         <form>
